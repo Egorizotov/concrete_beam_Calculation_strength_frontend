@@ -1,0 +1,24 @@
+flowchart LR
+  Guest[Гость]
+  User[Авторизованный пользователь]
+  subgraph App[ЮГ БЕТОН — React SPA]
+    A((Просмотр плитки))
+    B((Просмотр ленты))
+    C((Фильтрация марок))
+    D((Авторизация))
+    E((Добавление марки))
+    F((Удаление марки))
+    G((Добавление лайка))
+    H((Выход))
+  end
+  Guest --- A
+  Guest --- B
+  Guest --- C
+  Guest --- D
+  User --- A
+  User --- B
+  User --- C
+  User --- E
+  User --- F
+  User --- G
+  User --- H

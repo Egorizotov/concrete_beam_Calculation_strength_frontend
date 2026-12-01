@@ -1,0 +1,37 @@
+digraph ConcreteBeam {
+  graph [rankdir=LR, bgcolor="white", pad=0.28, nodesep=0.4, ranksep=0.5, fontname="DejaVu Sans", fontsize=16, labelloc=t, label="Юг Бетон  •  Развёртывание ЛР7"];
+  node [shape=box, style="rounded,filled", fillcolor="white", color="#697786", fontname="DejaVu Sans", fontsize=10, margin="0.16,0.12"];
+  edge [color="#435366", fontname="DejaVu Sans", fontsize=9, arrowsize=0.7];
+  subgraph cluster_device {
+    label="Телефон или ПК"; color="#839eb6"; style="rounded,filled"; fillcolor="#f1f6fa";
+    app [label="Браузер / установленная PWA\nReact · HashRouter · Redux · Axios\nКаталог · Подробнее · Добавление"];
+    sw [label="Service worker + Cache Storage\nоболочка, изображения, шрифт\nв сборке Pages"];
+    app -> sw [label="Fetch / Cache API"];
+  }
+  subgraph cluster_github {
+    label="GitHub Pages"; color="#839eb6"; style="rounded,filled"; fillcolor="#f1f6fa";
+    pages [label="Статический веб-сервер\ndist-pages: HTML, JS, CSS, manifest, SW\nmock-данные встроены в JS"];
+  }
+  subgraph cluster_pc {
+    label="Ноутбук • локальная сеть"; color="#cf963c"; style="rounded,filled"; fillcolor="#fff9ee";
+    browser [label="Браузер администратора"];
+    proxy [label="Node.js / Vite preview\nTLS и раздача dist\nреверс-прокси /api, /s3, /static"];
+    api [label="Uvicorn + FastAPI\nREST API • вход, марки, черновики, лайки\nSQLAlchemy · Redis client · MinIO SDK"];
+    subgraph cluster_docker {
+      label="Docker Compose"; style="rounded"; color="#b0a18b";
+      db [shape=cylinder, label="PostgreSQL\nusers · beam_marks · likes"];
+      redis [shape=cylinder, label="Redis\nсессия → user_id, TTL 3600 с"];
+      s3 [shape=cylinder, label="MinIO\nфото и видео"];
+      adminer [label="Adminer\nвспомогательный интерфейс БД"];
+    }
+  }
+  app -> pages [label="HTTPS 443\nстатика с mock"];
+  app -> proxy [label="Wi-Fi · HTTPS 8443\nSPA, REST/JSON, файлы"];
+  proxy -> api [label="HTTP 8000\n/api/* · session_id\nPOST файлов: multipart"];
+  proxy -> s3 [label="HTTP 9000\nGET /s3/бакет/объект"];
+  api -> db [label="PostgreSQL/TCP 5432"];
+  api -> redis [label="RESP/TCP 6380→6379"];
+  api -> s3 [label="S3/HTTP 9000\nPutObject"];
+  browser -> adminer [label="HTTP 8081→8080"];
+  adminer -> db [label="PostgreSQL/TCP 5432"];
+}

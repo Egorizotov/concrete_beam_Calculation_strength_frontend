@@ -1,7 +1,7 @@
-/* Шрифт лежит в public/fonts — путь абсолютный, Vite его не обрабатывает */
+/* Vite подставляет базовый путь сборки. */
 @font-face {
   font-family: 'Strogo';
-  src: url('/fonts/Strogo-regular.ttf') format('truetype');
+  src: url('/fonts/Strogo-Regular.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -42,7 +42,7 @@ a { color: inherit; text-decoration: none; }
 
 .screen {
   position: relative;
-  width: min(100%, 430px);
+  width: min(100%, 1200px);
   min-height: 100vh;
   background: var(--concrete-dark);
   overflow: hidden;
@@ -84,7 +84,7 @@ a { color: inherit; text-decoration: none; }
   right: auto;
   bottom: 0;
   transform: translateX(-50%);
-  width: min(100%, 419.5px);
+  width: min(100%, 480px);
   height: 60px;
   padding: 0;
   background: var(--concrete-white);
@@ -110,8 +110,8 @@ a { color: inherit; text-decoration: none; }
 .bottom-nav .nav-item-btn.nav-link:hover,
 .bottom-nav .nav-item-btn.nav-link.active { color: var(--concrete-orange); }
 .bottom-nav .nav-item-btn.nav-link.disabled {
-  color: var(--concrete-dark);
-  opacity: 0.25;
+  color: #888;
+  opacity: 1;
   pointer-events: none;
 }
 
@@ -266,15 +266,15 @@ a { color: inherit; text-decoration: none; }
 
 .tile-grid {
   margin: 0;
-  padding: 0 28px 95px;
+  padding: 0 var(--gutter) 24px;
 }
-.tile-grid > * { padding-left: 9px; padding-right: 9px; }
+
 
 .beam-mark-link { display: block; min-width: 0; }
 
 .beam-mark-card.card {
   position: relative;
-  aspect-ratio: 1 / 1.18;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   border: 4px solid var(--concrete-orange);
   border-radius: 0;
@@ -440,7 +440,7 @@ a { color: inherit; text-decoration: none; }
 .next-button.btn:hover { background: rgba(60, 60, 60, 0.85); }
 .next-button svg { width: 40px; height: 60px; }
 
-.draft-page .screen { padding-bottom: 95px; }
+
 .draft-form { padding: 8px 28px 100px; }
 .field-group { margin-bottom: 10px; }
 
@@ -487,4 +487,62 @@ a { color: inherit; text-decoration: none; }
 .save-button:hover {
   background: var(--concrete-orange-dark);
   color: var(--concrete-white);
+}
+/* Lab 6 */
+.card-delete { position: absolute; top: 7px; right: 7px; z-index: 4; line-height: 1; padding: 2px 8px; }
+.feed-like-action { display: flex; align-items: center; gap: 8px; padding: 0; border: 0; color: inherit; background: transparent; font: inherit; }
+.feed-like-action:disabled { opacity: .55; }
+.draft-form { padding: 22px 28px 90px; }
+.field-group { margin-bottom: 16px; }
+.field-group .form-label { color: var(--concrete-orange); font-size: 13px; }
+.draft-form .form-control { border-radius: 0; }
+
+/* Каталог. Ширина карточки равна ширине одной колонки сетки. */
+.screen { --gutter: clamp(16px, 3vw, 36px); }
+.tile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.empty-state { grid-column: 1 / -1; }
+.beam-mark-link { position: absolute; inset: 0; }
+.beam-mark-link:focus-visible { outline: 4px solid white; outline-offset: -5px; }
+.card-more { color: white; font-size: 14px; text-decoration: underline; }
+.card-delete { left: 8px; right: auto; }
+.like-badge { border: 0; }
+.like-badge[aria-pressed="true"], .feed-like-action[aria-pressed="true"] { outline: 2px solid var(--concrete-orange); }
+.filter-form, .divider { margin-inline: var(--gutter); }
+.filter-input.form-control, .field-group .form-control { background: #342014; }
+.filter-input.form-control::placeholder, .field-group .form-control::placeholder { color: #dac7b7; }
+.filter-input.form-control:focus { background: #402718; }
+.filter-button.btn:not(.reset-button), .save-button { color: #201203; }
+.beam-mark-card-meta.card-text { color: #ffbd68; font-size: 15px; }
+.beam-mark-card-overlay.card-img-overlay { background: linear-gradient(to top, #110900ef, transparent 85%); }
+.bottom-nav.navbar { height: calc(60px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); border-radius: 24px 24px 0 0; }
+.tiles-screen { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+.feed-media { height: 100dvh; min-height: 450px; }
+.feed-name { font-size: clamp(36px, 8vw, 64px); }
+.feed-info { bottom: calc(84px + env(safe-area-inset-bottom)); right: 116px; }
+.feed-description { max-height: 30dvh; overflow-y: auto; }
+.feed-like { right: 14px; bottom: calc(86px + env(safe-area-inset-bottom)); }
+.next-button.btn { width: 46px; height: 70px; top: 38%; right: 14px; }
+.next-button svg { width: 24px; height: 36px; }
+.feed-back { position: absolute; z-index: 4; left: 16px; top: 18px; background: #23180fe6; padding: 10px 16px; border-radius: 4px; }
+.draft-form { max-width: 680px; margin: auto; padding-inline: var(--gutter); }
+.publish-form h1 { font-size: clamp(24px, 4vw, 36px); }
+.publish-form .save-button { font-size: 22px; width: 100%; margin: 12px 0; }
+.publish-form .field-group { min-width: 0; }
+@media (min-width: 480px) {
+  .tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) {
+  .tile-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .filter-form { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+  .feed-media { max-width: 860px; margin-inline: auto; }
+  .feed-description-block { max-width: 520px; }
+  .publish-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  .publish-form :is(h1, p, .alert, .full-row, .save-button) { grid-column: 1 / -1; }
+}
+@media (min-width: 1100px) {
+  .tile-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 }

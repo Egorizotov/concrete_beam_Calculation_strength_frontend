@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "Юг Бетон — каталог марок бетона",
+  "short_name": "Юг Бетон",
+  "lang": "ru",
+  "start_url": "./#/tiles",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#180c00",
+  "theme_color": "#180c00",
+  "icons": [
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}

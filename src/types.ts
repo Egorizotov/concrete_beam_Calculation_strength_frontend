@@ -9,5 +9,7 @@ export interface BeamMark {
   beam_mark_video_url: string | null;
   beam_mark_price: number | null; // ₽/м³
   beam_mark_strength: number | null; // МПа
-  likes_count: number;
+  is_mine?: boolean;
+  is_liked?: boolean;
+  likes_count?: number;
 }
