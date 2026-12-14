@@ -7,3 +7,13 @@ React, TypeScript, Redux Toolkit и Node.js. Каталог, лента с по�
 - [Рабочий процесс GitHub Actions](.github/workflows/pages.yml)
 
 Для локальной проверки Pages: `npm ci`, `npm run build:pages`, `npm run preview:pages`. Для показа с API: подготовить бэкенд и сертификат по инструкции, затем `npm run lan`.
+
+## Итоговый проект (ДЗ / ЛР8)
+
+«Юг Бетон» — учебный каталог марок бетона для предварительного сравнения прочности (МПа) и цены (руб./м³). Плитка, лента, фильтры по названию, цене и прочности; в рабочем режиме — вход, добавление, публикация, логическое удаление своей марки и отметки «Нравится». Каталог не выполняет инженерный расчёт несущей способности балки.
+
+- [GitHub Pages — гостевой демонстрационный каталог](https://egorizotov.github.io/concrete_beam_Calculation_strength_frontend/)
+- [Бэкенд FastAPI, ветка lab4](https://github.com/Egorizotov/concrete_beam_Calculation_strength_backend/tree/lab4)
+- [Инструкция запуска и демонстрации](LAB7.md)
+
+В Pages используются mock-данные, вход и добавление недоступны. Для рабочего режима с реальным API используйте локальный HTTPS-сервер по инструкции LAB7.md.
